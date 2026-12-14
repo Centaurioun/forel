@@ -20,9 +20,9 @@ import ForelCore
 /// App identity shown by both the "About Forel" panel and Settings → About,
 /// so the two never drift apart.
 enum AppInfo {
-    static let name = "Forel"
+    static let name = "Centaurioun Automation"
     static var tagline: String { L10n.string("about_open_source_file_automation") }
-    static let repositoryURL = URL(string: "https://github.com/lab421/forel")!
+    static let repositoryURL = URL(string: "https://github.com/Centaurioun/forel/tree/personal-edition")!
 
     static var version: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? L10n.string("about_development")

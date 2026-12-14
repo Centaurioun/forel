@@ -16,7 +16,6 @@
 
 import SwiftUI
 import ForelCore
-import Lab421Licensing
 
 /// Shared across the app delegate and `SettingsView` so code outside SwiftUI
 /// (e.g. the status item's "Activate" action, or `AppDelegate` reacting to a
@@ -32,8 +31,6 @@ final class SettingsNavigation: ObservableObject {
 /// of one long scrolling list of sections.
 struct SettingsView: View {
     @EnvironmentObject var model: AppModel
-    @EnvironmentObject var updater: UpdaterManager
-    @EnvironmentObject var license: ForelLicenseManager
     @EnvironmentObject var navigation: SettingsNavigation
     @State private var launchAtLogin = LoginItem.isEnabled
     /// "" follows the Mac's language.
@@ -82,11 +79,6 @@ struct SettingsView: View {
                     generalPane
                 case .permissions:
                     PermissionsSection()
-                case .license:
-                    LicenseSettingsView()
-                        .environmentObject(license)
-                case .updates:
-                    updatesPane
                 case .about:
                     aboutPane
                 }
@@ -151,34 +143,6 @@ struct SettingsView: View {
                 }
                 .padding(.vertical, 10)
                 .padding(.horizontal, 14)
-            }
-        }
-    }
-
-    private var updatesPane: some View {
-        Group {
-            SectionLabel(title: L10n.string("settings_updates"))
-            if updater.updateAvailable {
-                UpdateAvailableBanner(
-                    version: updater.latestVersion,
-                    isInstalling: updater.isInstalling,
-                    action: updater.installUpdate
-                )
-            }
-            GlassCard {
-                ToggleRow(
-                    title: L10n.string("settings_automatic_updates"),
-                    subtitle: L10n.string("settings_check_new_versions_background"),
-                    isOn: $updater.automaticallyChecksForUpdates
-                )
-                Divider().overlay(ForelTheme.divider).padding(.leading, 14)
-                SettingsActionRow(
-                    title: L10n.string("settings_current_version"),
-                    subtitle: versionSubtitle,
-                    buttonTitle: L10n.string("settings_check_now"),
-                    action: { updater.checkForUpdates() }
-                )
-                .disabled(updater.isChecking || updater.isInstalling || updater.updateAvailable)
             }
         }
     }
@@ -336,15 +300,10 @@ struct SettingsView: View {
         Binding(get: { Double(model.historyMaxDays) }, set: { model.setHistoryMaxDays(Int($0)) })
     }
 
-    private var versionSubtitle: String {
-        let current = AppInfo.version
-        if updater.isChecking { return L10n.string("settings_checking", current) }
-        return current
-    }
 }
 
 enum SettingsCategory: CaseIterable, Identifiable {
-    case general, permissions, license, updates, about
+    case general, permissions, about
 
     var id: Self { self }
 
@@ -352,8 +311,6 @@ enum SettingsCategory: CaseIterable, Identifiable {
         switch self {
         case .general: L10n.string("settings_general")
         case .permissions: L10n.string("permissions")
-        case .license: L10n.string("settings_license")
-        case .updates: L10n.string("settings_updates")
         case .about: L10n.string("settings_about")
         }
     }
@@ -362,8 +319,6 @@ enum SettingsCategory: CaseIterable, Identifiable {
         switch self {
         case .general: "gearshape.fill"
         case .permissions: "lock.shield.fill"
-        case .license: "key.fill"
-        case .updates: "arrow.triangle.2.circlepath"
         case .about: "info.circle.fill"
         }
     }
@@ -372,8 +327,6 @@ enum SettingsCategory: CaseIterable, Identifiable {
         switch self {
         case .general: Color(red: 0.36, green: 0.34, blue: 0.90)
         case .permissions: Color(red: 0.95, green: 0.55, blue: 0.13)
-        case .license: Color(red: 0.20, green: 0.45, blue: 0.80)
-        case .updates: Color(red: 0.20, green: 0.70, blue: 0.45)
         case .about: Color(red: 0.31, green: 0.55, blue: 0.95)
         }
     }

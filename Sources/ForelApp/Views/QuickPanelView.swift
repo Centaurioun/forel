@@ -17,7 +17,6 @@
 import AppKit
 import SwiftUI
 import ForelCore
-import Lab421Licensing
 
 /// The menu-bar quick panel: header with status badge, a "Watching" master
 /// switch, watched-folder toggles, and an activity summary. Deep editing
@@ -25,12 +24,8 @@ import Lab421Licensing
 /// glanceable surface.
 struct QuickPanelView: View {
     @EnvironmentObject var model: AppModel
-    @EnvironmentObject var updater: UpdaterManager
-    @EnvironmentObject var license: ForelLicenseManager
-    @Environment(\.openSettings) private var openSettings
     let onOpenMainWindow: () -> Void
     let onQuit: () -> Void
-    var onOpenLicense: (() -> Void)?
     @State private var totalRuleCount = 0
 
     var body: some View {
@@ -47,14 +42,6 @@ struct QuickPanelView: View {
 
             VStack(alignment: .leading, spacing: 14) {
                 header
-
-                if updater.updateAvailable {
-                    UpdateAvailableBanner(
-                        version: updater.latestVersion,
-                        isInstalling: updater.isInstalling,
-                        action: updater.installUpdate
-                    )
-                }
 
                 GlassCard {
                     ToggleRow(
@@ -126,23 +113,8 @@ struct QuickPanelView: View {
                     Text(L10n.string("forel"))
                         .font(.system(size: 17, weight: .bold))
                         .foregroundStyle(ForelTheme.primaryText)
-                    Button(action: showLicenseSettings) {
-                      Text(license.hasAccess ? L10n.string("pro") : L10n.string("quick_panel_free"))
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(license.hasAccess ? ForelTheme.pro : ForelTheme.primaryText)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Capsule().fill(license.hasAccess ? ForelTheme.pro.opacity(0.16) : ForelTheme.surface))
-                        .overlay(Capsule().strokeBorder(license.hasAccess ? ForelTheme.pro.opacity(0.35) : ForelTheme.surfaceBorder, lineWidth: 1))
-                        .accessibilityLabel(license.hasAccess ? L10n.string("forel_pro") : L10n.string("forel_free"))
-                    }
-                    .buttonStyle(.plain)
-                    .help(license.hasAccess ? L10n.string("quick_panel_manage_your_pro_license") : L10n.string("quick_panel_discover_forel_pro"))
                 }
                 StatusBadge(active: !model.paused)
-                if !license.hasAccess {
-                    MonthlyFileUsageView(onUpgrade: showLicenseSettings)
-                }
             }
             Spacer(minLength: 0)
         }
@@ -150,11 +122,6 @@ struct QuickPanelView: View {
 
     private func reloadTotalRuleCount() {
         totalRuleCount = model.db.withLock { db in (try? db.countRules()) ?? 0 }
-    }
-
-    private func showLicenseSettings() {
-        onOpenLicense?()
-        openSettings()
     }
 
     private var watchingBinding: Binding<Bool> {

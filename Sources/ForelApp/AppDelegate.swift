@@ -15,9 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import AppKit
-import Combine
 import ForelCore
-import Lab421Licensing
 
 /// Closing the window hides it instead of quitting; Forel keeps running in
 /// the menu bar. Quit is only available from the status item menu.
@@ -27,26 +25,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// menu bar icon can be created at launch instead of waiting for the main
     /// window's `onAppear`: macOS doesn't open that window when it starts
     /// Forel as a login item, so `onAppear` only fires once the user opens it.
-    static var launchContext: (model: AppModel, updater: UpdaterManager)?
+    static var launchContext: AppModel?
 
     var statusBarController: StatusBarController?
     private var model: AppModel?
-    private var updater: UpdaterManager?
-    let license = ForelLicenseManager(
-        isEnabled: BuildCapabilities.current.usesDirectLicensing,
-        productID: ForelLicensing.productID,
-        appName: ForelLicensing.appName,
-        deviceNameFallback: "This Mac",
-        secureStore: ForelKeychainLicenseStore(
-            service: ForelLicensing.keychainService,
-            userDefaultsSuiteName: ForelLicensing.userDefaultsSuite
-        ),
-        deviceIdentifierProvider: HardwareDeviceIdentifierProvider(userDefaultsSuiteName: ForelLicensing.userDefaultsSuite),
-        offlineTokenPublicKeyRaw: ForelLicensing.productionPublicKeyRaw,
-        baseURL: ForelLicensing.baseURL
-    )
     let settingsNavigation = SettingsNavigation()
-    private var subscriptions = Set<AnyCancellable>()
     /// The window hosting `ContentView`, reported by `ForelMacApp` through
     /// `mainWindowDidAttach`. Tracked explicitly rather than looked up in
     /// `NSApp.windows`, which also holds the menu bar item's own window and
@@ -55,40 +38,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// The main window was asked for before it existed (Forel started as a
     /// login item); bring it forward as soon as SwiftUI has created it.
     private var activatesMainWindowWhenAttached = false
-    private var licenseApplied = false
+    private var localEditionStarted = false
 
     /// `@NSApplicationDelegateAdaptor` requires a zero-argument initializer;
     /// the app's model/updater are handed in afterward once SwiftUI has
     /// constructed them, from `ForelMacApp`'s `onAppear` (or from
     /// `launchContext` at launch, whichever comes first).
-    func configure(model: AppModel, updater: UpdaterManager) {
+    func configure(model: AppModel) {
         self.model = model
-        self.updater = updater
         model.applyDockIconPreference()
         setUpStatusBar()
         showMainWindowOnFirstLaunch()
-        applyLicense()
+        startLocalEdition()
     }
 
-    /// Hands the license to the model once, at launch. Not tied to the main
-    /// window: started as a login item, Forel has none until the user opens
-    /// it, and a Pro license must not be treated as Free until then.
-    private func applyLicense() {
-        guard !licenseApplied, let model else { return }
-        licenseApplied = true
-        model.setLicenseAccessLimited(!license.hasAccess)
-        // `dropFirst()` skips the state already accounted for above, so a
-        // fresh subscriber doesn't double-apply the state it was created
-        // with — matching the `hasAccess` snapshot immediately before this.
-        license.$state
-            .removeDuplicates()
-            .dropFirst()
-            .sink { [weak self] state in
-                guard let self else { return }
-                self.model?.setLicenseAccessLimited(state == .free)
-            }
-            .store(in: &subscriptions)
-        license.start()
+    /// Start the local edition once, including launches without a window.
+    private func startLocalEdition() {
+        guard !localEditionStarted, let model else { return }
+        localEditionStarted = true
+        model.startLocalEdition()
     }
 
     /// Called whenever `ContentView` lands in a window — at launch, or later
@@ -96,7 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func mainWindowDidAttach(_ window: NSWindow) {
         mainWindow = window
         window.delegate = self
-        window.title = "Forel"
+        window.title = AppInfo.name
         window.titleVisibility = .hidden
         if activatesMainWindowWhenAttached {
             activatesMainWindowWhenAttached = false
@@ -135,8 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
 
         if model == nil, let context = Self.launchContext {
-            model = context.model
-            updater = context.updater
+            model = context
         }
 
         // Running as a bare dev executable (no packaged .app/Info.plist) shows
@@ -152,7 +119,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         model?.applyDockIconPreference()
         setUpStatusBar()
-        applyLicense()
+        startLocalEdition()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -194,21 +161,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func setUpStatusBar() {
-        guard statusBarController == nil, let model, let updater else { return }
+        guard statusBarController == nil, let model else { return }
         statusBarController = StatusBarController(
             model: model,
-            updater: updater,
-            license: license,
-            onOpenMainWindow: { [weak self] in self?.openMainWindow() },
-            onOpenLicense: { [weak self] in self?.prepareLicenseSettings() }
+            onOpenMainWindow: { [weak self] in self?.openMainWindow() }
         )
-    }
-
-    /// Selects the License tab and activates Forel before the quick panel
-    /// opens the Settings scene using SwiftUI's openSettings action.
-    private func prepareLicenseSettings() {
-        settingsNavigation.selectedCategory = .license
-        NSApp.activate(ignoringOtherApps: true)
     }
 
     func openMainWindow() {

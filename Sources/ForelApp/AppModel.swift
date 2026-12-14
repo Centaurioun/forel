@@ -86,8 +86,9 @@ final class AppModel: ObservableObject {
     /// or an empty rule list.
     @Published var showsOnboarding = false
     @Published private var ruleExpansionPreferences = RuleExpansionPreferences()
-    @Published private(set) var licenseAccessIsLimited = true
-    var isPro: Bool { !licenseAccessIsLimited }
+    // The independently built edition has one local feature set.
+    var licenseAccessIsLimited: Bool { false }
+    var isPro: Bool { LocalEdition.allLocalFeaturesAvailable }
     var canAddFolder: Bool { FreePlan.canAddFolder(count: folders.count, isPro: isPro) }
     var canAddRule: Bool { selectedFolderId != nil && selectedFolderIsAllowed }
     var monthlyFileUsage: MonthlyFileUsage? {
@@ -127,19 +128,18 @@ final class AppModel: ObservableObject {
     @Published private(set) var watcherHistoryRevision = 0
     private var watcherHistoryRevisionTask: Task<Void, Never>?
     /// When Forel was last seen running, read at launch: the files that
-    /// arrived since are caught up once the license is known.
+    /// arrived since are caught up after local capabilities are initialized.
     private var pendingCatchUpSince: Date?
     private var lastSeenTimer: Timer?
     private static let lastSeenKey = "last_seen_at"
 
     init() throws {
         let appSupportRoot = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let appSupport = appSupportRoot.appendingPathComponent("com.lab421.forel", isDirectory: true)
-        Self.migrateLegacyAppSupportDirectoryIfNeeded(root: appSupportRoot, newDirectory: appSupport)
+        let appSupport = appSupportRoot.appendingPathComponent("com.centaurioun.automation", isDirectory: true)
         try FileManager.default.createDirectory(at: appSupport, withIntermediateDirectories: true)
         let dbPath = appSupport.appendingPathComponent("forel.db").path
 
-        let usagePreferences = UserDefaults(suiteName: "com.lab421.forel.usage") ?? .standard
+        let usagePreferences = UserDefaults(suiteName: "com.centaurioun.automation.usage") ?? .standard
         let monthlyUsage = MonthlyFileUsageStore(preferences: usagePreferences)
         self.monthlyUsage = monthlyUsage
         let db = try Database(path: dbPath)
@@ -225,19 +225,6 @@ final class AppModel: ObservableObject {
     private func volumeDidMount(atPath mountPoint: String) {
         volumeNotifier.volumeConnected((mountPoint as NSString).lastPathComponent)
         coordinator.volumeDidMount(atPath: mountPoint)
-    }
-
-    /// Forel's bundle identifier moved from `com.forel.app` (`.app` isn't a
-    /// valid reverse-DNS component on macOS) to `com.lab421.forel`. Existing
-    /// users have their database and settings under the old identifier's
-    /// Application Support folder; move that folder to the new location so
-    /// they don't lose rules or history. No-ops once migrated, and never
-    /// overwrites a new-location folder that already exists.
-    private static func migrateLegacyAppSupportDirectoryIfNeeded(root: URL, newDirectory: URL) {
-        let legacyDirectory = root.appendingPathComponent("com.forel.app", isDirectory: true)
-        let fm = FileManager.default
-        guard fm.fileExists(atPath: legacyDirectory.path), !fm.fileExists(atPath: newDirectory.path) else { return }
-        try? fm.moveItem(at: legacyDirectory, to: newDirectory)
     }
 
     func applyDockIconPreference(keepingWindowsVisible: Bool = false) {
@@ -475,15 +462,14 @@ final class AppModel: ObservableObject {
 
     private var isWatchingAllowed: Bool { !paused }
 
-    func setLicenseAccessLimited(_ limited: Bool) {
-        licenseAccessIsLimited = limited
-        coordinator.setProAccess(!limited)
+    func startLocalEdition() {
+        coordinator.setProAccess(isPro)
         refreshWatching()
         reloadRules()
         catchUpAfterDowntime()
     }
 
-    /// Once per launch, when the license is known so Pro rules run too: the
+    /// Once per launch, after local capabilities are initialized: the
     /// files that arrived in the watched folders while Forel wasn't running
     /// get their rules. Nothing on a first launch (there's no "while"), nor
     /// when watching is paused. Only then does Forel start noting that it

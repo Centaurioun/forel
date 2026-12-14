@@ -18,7 +18,6 @@ import AppKit
 import SwiftUI
 import Combine
 import ForelCore
-import Lab421Licensing
 
 /// Menu-bar item: Forel's leaf glyph, tinted by macOS. Clicking it shows
 /// a SwiftUI quick panel (`QuickPanelView`) styled as a dark glass popover,
@@ -27,28 +26,20 @@ import Lab421Licensing
 final class StatusBarController: NSObject {
     private let statusItem: NSStatusItem
     private let model: AppModel
-    private let updater: UpdaterManager
-    private let license: ForelLicenseManager
     private let onOpenMainWindow: () -> Void
     private var popover: NSPopover?
     private var localDismissMonitor: Any?
     private var globalDismissMonitor: Any?
     private var pausedSubscription: AnyCancellable?
-    private var updateSubscription: AnyCancellable?
-    private var licenseSubscription: AnyCancellable?
-    private var onOpenLicense: (() -> Void)?
 
-    init(model: AppModel, updater: UpdaterManager, license: ForelLicenseManager, onOpenMainWindow: @escaping () -> Void, onOpenLicense: (() -> Void)? = nil) {
+    init(model: AppModel, onOpenMainWindow: @escaping () -> Void) {
         self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         self.model = model
-        self.updater = updater
-        self.license = license
         self.onOpenMainWindow = onOpenMainWindow
-        self.onOpenLicense = onOpenLicense
         super.init()
 
         if let button = statusItem.button {
-            button.image = Self.glyph(paused: model.paused, updateAvailable: updater.updateAvailable)
+            button.image = Self.glyph(paused: model.paused, updateAvailable: false)
             button.target = self
             button.action = #selector(togglePopover)
         }
@@ -56,18 +47,10 @@ final class StatusBarController: NSObject {
         pausedSubscription = model.$paused.sink { [weak self] paused in
             self?.refreshGlyph(paused: paused)
         }
-        updateSubscription = updater.$updateAvailable.sink { [weak self] _ in
-            guard let self else { return }
-            self.refreshGlyph(paused: self.model.paused)
-        }
-        licenseSubscription = license.$state.sink { [weak self] _ in
-            guard let self else { return }
-            self.refreshGlyph(paused: self.model.paused)
-        }
     }
 
     private func refreshGlyph(paused: Bool) {
-        statusItem.button?.image = Self.glyph(paused: paused, updateAvailable: updater.updateAvailable)
+        statusItem.button?.image = Self.glyph(paused: paused, updateAvailable: false)
     }
 
     @objc private func togglePopover() {
@@ -76,23 +59,17 @@ final class StatusBarController: NSObject {
             return
         }
 
-        var panel = QuickPanelView(
+        let panel = QuickPanelView(
             onOpenMainWindow: { [weak self] in
                 self?.popover?.performClose(nil)
                 self?.onOpenMainWindow()
             },
             onQuit: { NSApp.terminate(nil) }
         )
-        panel.onOpenLicense = { [weak self] in
-            self?.popover?.performClose(nil)
-            self?.onOpenLicense?()
-        }
 
         let hostingController = NSHostingController(
             rootView: panel
                 .environmentObject(model)
-                .environmentObject(updater)
-                .environmentObject(license)
         )
 
         let newPopover = NSPopover()
@@ -157,7 +134,7 @@ final class StatusBarController: NSObject {
         // Smaller than its box to match the visual weight of the system
         // menu bar glyphs around it.
         let config = NSImage.SymbolConfiguration(pointSize: size * 0.78, weight: .regular)
-        let symbol = NSImage(systemSymbolName: paused ? "leaf" : "leaf.fill", accessibilityDescription: "Forel")?
+        let symbol = NSImage(systemSymbolName: paused ? "gearshape" : "gearshape.fill", accessibilityDescription: AppInfo.name)?
             .withSymbolConfiguration(config)
 
         let image = NSImage(size: NSSize(width: size, height: size))

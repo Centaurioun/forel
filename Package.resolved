@@ -1,23 +1,14 @@
 {
-  "originHash" : "fc93f23d3419ec08c556fdb00508e1cbcab1954d364a715309c532fc9b30181b",
-  "pins" : [
+  "pins": [
     {
-      "identity" : "licensing",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/lab421/licensing.git",
-      "state" : {
-        "revision" : "b314fb86af4c9751d859213b4cc6a429c8e91869"
-      }
-    },
-    {
-      "identity" : "zipfoundation",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/weichsel/ZIPFoundation.git",
-      "state" : {
-        "revision" : "22787ffb59de99e5dc1fbfe80b19c97a904ad48d",
-        "version" : "0.9.20"
+      "identity": "zipfoundation",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/weichsel/ZIPFoundation.git",
+      "state": {
+        "revision": "22787ffb59de99e5dc1fbfe80b19c97a904ad48d",
+        "version": "0.9.20"
       }
     }
   ],
-  "version" : 3
+  "version": 2
 }

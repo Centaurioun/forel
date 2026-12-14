@@ -49,13 +49,6 @@ struct ContentView: View {
             // Slightly less translucent than the sidebar, so the content
             // stays readable over a busy desktop.
             .background(WindowBackdrop(opacity: 0.55))
-            .overlay(alignment: .bottomTrailing) {
-                if !model.isPro, model.editingRule == nil {
-                    Button(L10n.string("discover_pro")) { model.proUpgrade = .folders }
-                        .buttonStyle(.link)
-                        .padding(16)
-                }
-            }
             // One toggle, always at the start of the window's own title bar:
             // beside the sidebar when shown, beside the window controls when not.
             .toolbar {
@@ -79,9 +72,6 @@ struct ContentView: View {
             Button(L10n.string("window_keep_editing"), role: .cancel) { model.pendingNavigation = nil }
         } message: { _ in
             Text(unsavedRuleMessage)
-        }
-        .sheet(item: $model.proUpgrade) { context in
-            ProUpgradeView(context: context)
         }
         .sheet(isPresented: $model.showsOnboarding) {
             OnboardingView()
