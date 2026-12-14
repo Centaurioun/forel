@@ -1,351 +1,40 @@
-<div align="center">
+# Centaurioun Automation — Personal Edition
 
-<img src="assets/forel-icon.png" alt="Forel" width="120" />
+An independent, locally built macOS file-automation application based on the GPL-3.0-or-later source of [Forel 1.2.2](https://github.com/lab421/forel/tree/2af8a46cdd7245297605fd046f22eeecefe6d211). This is not the official Forel app or an official Forel Pro license. It is not affiliated with or endorsed by lab421.
 
-# Forel
+## Local features
 
-**The Hazel alternative for macOS. Open source and privacy-focused.**
+- Unlimited watched folders, rules and monthly file processing.
+- Local OCR for images and scanned PDFs.
+- Rule matching, background watching, manual runs and previews.
+- File operations, custom scripts, Apple Shortcuts and media-library imports where supported by the original source.
+- No license key, purchase screen, licensing network service or upstream automatic updates.
 
-[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?style=flat-square&logo=apple)](https://www.apple.com/macos/)
-[![Swift 6](https://img.shields.io/badge/Swift-6-orange?style=flat-square&logo=swift)](https://www.swift.org)
-[![Downloads](https://img.shields.io/github/downloads/lab421/forel/total?style=flat-square)](https://github.com/lab421/forel/releases)
-[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](LICENSE)
+The underlying engine's original compatibility paths and safety checks are retained. The local edition always selects the full local feature set, without pretending to possess an upstream license. Platform permissions and consent for filesystem access, Photos, Automation and potentially destructive actions still apply.
 
-<br/>
+## Build on a Mac
 
-**New** · project from the Forel team — check out [Ombrelle](https://ombrelle.app) →
-
-<br/>
-
-This project is built and maintained on my personal time. A ⭐ on the repo is the simplest way to say thanks and helps Forel get discovered by others who might need it. For anyone who wants to go further, you can support the work with a [buy me a coffee](https://buymeacoffee.com/lionelguic9) ☕ 
-
-
-
-<img src="assets/app-screen-new-1.png" alt="Forel — main view" width="49%" /> <img src="assets/app-screen-new-2.png" alt="Forel — rule editor" width="49%" />
-
-</div>
-
-
-> **Open source, 100% on-device**
-
-**Install with [Homebrew](https://brew.sh):**
-
-```sh
-brew install --cask lab421/tap/forel
-```
-
-## Why Forel
-
-Forel is an open-source, community-driven take on folder automation for macOS.
-
-Define rules once watch folders, match files, and move, rename, tag, or label them automatically then let Forel run quietly in your menu bar.
-
----
-
-## What Forel does
-
-Forel watches your folders and organizes your files automatically based on rules you define — by filename, extension, kind, size, date, tags, color label, or file contents. On-device OCR lets you match text in images and scanned PDFs, too.
-
-```
-Downloads/
-├── invoice_march_2026.pdf     →  Work/Invoices/2026/
-├── photo_2026-03-14.jpg       →  Photos/2026/March/
-├── contract_draft_v3.docx     →  Work/Legal/Pending/
-└── bank_statement_march.pdf   →  Finance/2026/
-```
-
-Set up a rule once. Forel handles the rest — even when the window is closed.
-
-File matching and processing happen **locally on your Mac**. Forel does not upload your files to a processing service. Your configured destinations and scripts determine where files go, including network volumes.
-
----
-
-## Highlights
-
-- **Open source (GPLv3)** — source code available, community-driven development.
-- **On-device processing** — file matching and OCR run locally, without a cloud processing service or AI API keys.
-- **Rule-based** — match by name, extension, kind, size, date, tags, color label, or file contents.
-- **Native menu-bar app** — runs quietly in the background; toggle rules without opening the window.
-- **Community-driven** — built in the open, contributions welcome.
-
----
-
-## Features
-
-- **Rule-based automation** — Create flexible rules combining filename patterns, file types, sizes, dates, tags, and Finder color labels.
-- **Content matching & OCR** — Match text inside documents, images, and scanned PDFs using local extraction and on-device OCR. See [Content matching](#content-matching) for supported formats and limits.
-- **Folder watching** — Monitor folders in real time with native macOS FSEvents: up to 2 in Free, unlimited in Pro.
-- **Dry Run & Run Now** — Preview matching files and planned actions without changing files, then run rules manually on existing files when ready.
-- **Copy rules** — Copy a rule to another watched folder, or select several with ⌘-click and choose **Copy rules to folder…**. Copies are independent and keep their action destinations.
-- **History & Undo** — Review action results and undo supported actions when it is safe to do so.
-- **Menu bar app** — Forel lives in your menu bar. Toggle individual rules on/off without opening the main window.
-- **Actions** — Move, copy, rename, compress, uncompress, tag, trash, delete, install apps from disk images, or run a custom script. Move and copy destinations accept date tokens like `~/Archive/{year}/{month}` or `~/Archive/{year} - Q{quarter}`. `{quarter}` is 1–4, based on the file's creation date, like `{year}`, `{month}`, and `{day}`.
-- **SQLite persistence** — Rules, folders, and history are stored locally in a bundled SQLite database.
-
----
-
-## Installation
-
-Forel Free is available indefinitely without a license. Pro is a paid license; there is no trial.
-
-### Free and Pro
-
-| Feature | Free | Pro |
-|---|---|---|
-| Watched folders | 2, including disabled folders | Unlimited |
-| Files processed | 300 per calendar month | Unlimited |
-| Rules per folder and actions per rule | Unlimited | Unlimited |
-| Background watching and Run Now | Included | Included |
-| Move, copy, rename, tags, labels, trash, delete, uncompress, open app, install disk image | Included | Included |
-| Filename, type, size, dates, tags, Finder comments, and download metadata conditions | Included | Included |
-| Text matching in documents and PDFs with a text layer | Included | Included |
-| On-device OCR for images and scanned PDFs | — | Included |
-| Custom scripts and Apple Shortcuts | Included | Included |
-| Imports into Photos, Music, and TV | — | Included |
-| Dry Run preview, history, and supported Undo | Included | Included |
-| File processing on your Mac | Included | Included |
-| [Scheduler](#roadmap) | — | Planned |
-| [Sync actions](#roadmap) | — | Planned |
-| [AI features](#roadmap) | — | Planned |
-
-**Free:** organize your everyday folders automatically with rules, custom scripts, and Apple Shortcuts. **Pro:** automate all your folders, process unlimited files, and recognize scanned documents.
-
-[View pricing and buy Forel Pro](https://forel-app.github.io/), then activate your license in **Settings → License**. The Free badge in the quick panel also opens License settings. Monthly file usage is visible in the app; attempting a Pro action or reaching a quota explains the benefit and offers a purchase or activation link.
-
-Free includes **2 watched folders and 300 processed files per calendar month**, with unlimited rules and actions. Each item counts once per run when an action is applied; Dry Run does not count. The allowance renews on the first day of each month. At the limit, files stay in place and automatic processing resumes after renewal or Pro activation.
-
-Switching back to Free keeps your configuration. Reorder folders to choose which 2 remain available. OCR for images and scanned PDFs, and media library imports, require Pro.
-
-### Homebrew
+Requires macOS 14 or newer and an Apple Swift 6 toolchain (a current Xcode/Command Line Tools installation is recommended). The original UI uses SDK-dependent macOS appearance features.
 
 ```bash
-brew install --cask lab421/tap/forel
-```
-
-or
-
-```bash
-brew tap lab421/tap
-brew install --cask forel
-```
-
-### Manual
-
-Download the latest release `.dmg` from the [Releases](https://github.com/lab421/forel/releases) page, open it, and drag Forel to your Applications folder.
-
-### Build from source
-
-**Prerequisites:** [Swift 6](https://www.swift.org) · macOS 14 or later
-
-```bash
-git clone https://github.com/lab421/forel.git
-cd forel
+git clone --branch personal-edition --single-branch https://github.com/Centaurioun/forel.git centaurioun-automation
+cd centaurioun-automation
 swift build
 swift test
-swift run
+./build.sh package ad-hoc arm64 v1.0.0
+open dist/release
 ```
 
-To build and package the app, use the Swift package tooling and the existing release workflow.
+For an Intel Mac, replace `arm64` with `x86_64`. For local debugging use `./build.sh dev`.
 
-> Requires macOS 14 Sonoma or later.
+The local package uses ad-hoc signing unless a developer signing identity is explicitly requested. No paid Apple developer account is needed for this local build. Move the generated app to Applications before launching it. The generated application is `CentauriounAutomation.app` with bundle ID `com.centaurioun.automation`; its separate data directory is `~/Library/Application Support/com.centaurioun.automation/`. It does not import or overwrite the official Forel database. The original menu-bar logo assets have been removed.
 
----
+Before enabling folder watching, use a disposable test folder and the application's preview feature. File automation rules can modify or delete real files. macOS security permission prompts are not license prompts and should not be bypassed.
 
-## Quick Start
+## Verification status
 
-1. Launch Forel — the icon appears in your **menu bar**.
-2. Open the main window from the menu bar icon.
-3. Click **+** next to **Watched Folders** to add a folder, then select it in the sidebar.
-4. Click **New Rule** and define your conditions — by name, extension, kind, size, date, tags, color label, or file contents.
-5. Set an action: move, rename, tag, copy, or run a script, then save the rule.
-6. Use **Dry Run** to preview matches and planned actions without changing files. Use **Run Now** to process existing files manually.
-7. Keep the rule enabled and **Watching** on for automatic processing — even when the window is closed. Review results in the history and use **Undo** for supported actions.
+The source changes have been committed on the separate `personal-edition` branch. Run the macOS build, tests and a local smoke test before relying on the application for important files. Do not treat a successful source edit as a successful macOS build.
 
-### Example: lowercase filenames and replace spaces with underscores
+## License and attribution
 
-Add a watched folder and create an enabled rule with a **Kind → is → File** condition. Choose **Run script** and paste this Bash command:
-
-```bash
-file="$FOREL_FILE"; dir="${file%/*}"; name="${file##*/}"; new_name=$(printf '%s' "$name" | LC_ALL=C tr '[:upper:] ' '[:lower:]_'); target="$dir/$new_name"; if [ "$file" != "$target" ]; then if { [ -e "$target" ] || [ -L "$target" ]; } && ! [ "$file" -ef "$target" ]; then printf 'Cannot rename: destination exists: %s\n' "$target" >&2; exit 1; fi; mv "$file" "$target"; fi
-```
-
-For example, `My Report.PDF` becomes `my_report.pdf`. This example lowercases ASCII letters (including the extension), replaces each space with an underscore, and leaves the parent folder unchanged. It refuses to replace a different existing file and supports changes to letter case on a case-insensitive Mac volume. Already-normalized names are left alone.
-
-Forel runs `/bin/bash -c` **once per matching file**, with its **full path** in the `FOREL_FILE` environment variable. Always quote `"$FOREL_FILE"` to handle spaces and shell characters. No filenames are passed as positional arguments, and the script's working directory is not set to the watched folder. Do not use `for f in *`: Forel already iterates over matching files.
-
-Use **Dry Run** to check which files match, then **Run Now** to rename existing files. With **Watching** on, the same script runs automatically for arriving files. Dry Run does not execute scripts or predict their resulting names. Script actions cannot be undone by Forel, and Forel cannot track a path changed by a script, so keep this rename script as the last action in the rule. The native **Rename** action supports previews and Undo; its **Clean file name** option produces hyphens instead of underscores.
-
----
-
-## Architecture
-
-Forel is built as a native Swift macOS app:
-
-```
-forel/
-├── Package.swift              # Swift Package Manager manifest
-├── Sources/
-│   ├── ForelApp/              # SwiftUI app, menu bar, settings, editor, views
-│   └── ForelCore/             # Rule engine, watcher, SQLite persistence, models
-├── Tests/
-│   └── ForelCoreTests/        # Core engine and persistence tests
-```
-
-**Key technology choices:**
-
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| App shell | SwiftUI + AppKit | Native macOS UI with direct control over windows, menu bar, and focus |
-| Backend | Swift 6 | Unified app and core logic, strong typing, simple packaging |
-| File watching | Native FSEvents wrapper | Low-latency, battery-friendly folder monitoring |
-| Database | SQLite | Embedded, no server, predictable schema and queries |
-| Persistence layer | Custom Swift database wrapper | Direct control over transactions, migrations, and rule round-trips |
-| Updates | GitHub Releases | Checks for new releases and can download and install updates in place |
-| Build | Swift Package Manager | Single toolchain for development, test, and release |
-
-**Execution pipeline:**
-
-```
-Input
-  - FSEvents (real‑time watcher)
-  - Run Now (manual — whole folder)
-  - Dry Run / Preview (manual — whole folder)
-        ↓
-Rule Engine (per file, sorted by cost)
-  ├─ Scope check (recursion depth)
-  ├─ Condition matching (name, extension, kind,
-  │   size, date, tags, color label, contents, …)
-  └─ Plan actions (conflict‑aware)
-        ↓
-Action Executor
-  ├─ Move / Copy / Rename
-  ├─ Tag / Color label
-  ├─ Trash / Delete
-  └─ Run Script / Shortcut
-        ↓
-History / Undo (SQLite)
-```
-
----
-
-## Roadmap
-
-- [x] Folder watching
-- [x] Rule engine (name, extension, kind, size, date)
-- [x] Actions: move, copy, rename, trash, delete, tag, run script
-- [x] SQLite persistence
-- [x] Menu bar icon with live rule toggle
-- [x] Action history & undo
-- [x] Automatic updates
-- [x] Preferences: launch at login
-- [x] Drag & drop to reorder rules
-- [x] Rules based metadata files
-- [x] Activity logs
-- [x] Automatic cleaning database
-- [x] Uncompress actions
-- [x] Shortcuts actions
-- [x] Open App actions
-- [x] Validate actions / conditions before save
-- [x] Native notifications on rule actions
-- [x] Copy rules across watched folders
-- [x] Compress actions
-- [x] Sync actions
-- [x] Install disk image actions
-- [x] Dynamic destination folders with date tokens (e.g. `~/Screenshots/{year}/{month}`)
-- [x] Toggle extension hidden / visible
-- [ ] Export / Import rules
-- [ ] Move folder based on criteria
-- [ ] Scheduler
-- [ ] Upload actions
-- [ ] AI features
-
-## Content matching
-
-The **Contents** condition matches text found *inside* files. Everything is read
-locally — no cloud, OCR runs on-device. When a file's text can't be read, the Dry
-Run tells you why.
-
-Document text matching is available in Free and Pro. Vision OCR for images and scanned PDFs requires Pro; Free never runs OCR. The technical extraction limits below apply to both plans where the feature is available.
-
-```
-File path
-  │
-  ├─ Known plain text (.txt, .md, .json, …) ────► read as UTF‑8 / UTF‑16 / ISO Latin 1
-  │
-  ├─ PDF ──► text layer ─(empty)─► Vision OCR (Apple Neural Engine)
-  │
-  ├─ RTF / .doc/.docx ──► AppKit document reader (main thread)
-  │
-  ├─ .xlsx/.xltx / .pptx/.potx / .odt/.ods/.odp ──► ZIP → XML → strip tags
-  │
-  ├─ .pages / .numbers / .key ──► ZIP → Preview.pdf → PDF text
-  │
-  ├─ Images (.png, .jpg, .heic, .webp, .gif, …) ──► Vision OCR (Apple Neural Engine)
-  │
-  ├─ .xls / .ppt / .epub ──► Spotlight query (contains only)
-  │
-  └─ Unknown extension ──► try plain text ─(binary/undecodable)─► no match
-```
-
-| Type | Formats | Limits |
-|------|---------|--------|
-| Plain text | `.txt` `.md` `.csv` `.tsv` `.json` `.xml` `.yaml` `.yml` `.html` `.css` `.js` `.ts` `.swift` `.rs` `.py` `.rb` `.go` `.java` `.c` `.cpp` `.h` `.log`, plus any other text file (`.ini`, `.conf`, no extension, …) | 100 MB |
-| PDF | `.pdf` (text layer, or OCR for scanned PDFs) | 100 MB / 100 pages · OCR 20 pages |
-| Rich text | `.rtf` `.rtfd` | 100 MB |
-| Word | `.doc` `.docx` `.dotx` | 100 MB |
-| Excel | `.xlsx` `.xltx` | 100 MB |
-| PowerPoint | `.pptx` `.potx` | 100 MB |
-| Apple iWork | `.pages` `.numbers` `.key` | 100 MB |
-| OpenDocument | `.odt` `.ods` `.odp` | 100 MB |
-| Images (OCR) | `.png` `.jpg` `.jpeg` `.heic` `.tiff` `.tif` `.webp` `.gif` `.bmp` `.jp2` `.psd` | 25 MB / 12000 px |
-| Spotlight fallback | `.xls` `.ppt` `.epub` | `contains` only |
-
-> [!NOTE]
-> **Apple iWork** files are read from the preview the app saves inside the
-> document; one saved without a preview falls back to Spotlight.
->
-> The **Spotlight fallback** is used for formats Forel can't read directly. It
-> relies on macOS having already indexed the file and can only answer the
-> `contains` operator (not `is`, `starts with`, regex, …). When a file isn't
-> indexed, it simply doesn't match.
-
-## Contributing
-
-Forel is in early development and contributions are very welcome.
-
-```bash
-git clone https://github.com/lab421/forel.git
-cd forel
-swift build
-swift test
-```
-
-Please read the repository guidelines before submitting. Bug reports, feature requests, and documentation improvements are all appreciated.
-
----
-
-## License
-
-The source code is licensed under **GPL-3.0-or-later**, copyright © 2026 lab421 — see [LICENSE](LICENSE). That license covers the source code only.
-
-The **Forel** name, logo, and look are **not** covered by the GPL and are protected separately — see [TRADEMARKS.md](TRADEMARKS.md).
-
----
-
-## Star History
-
-<a href="https://star-history.com/#lab421/forel&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=lab421/forel&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=lab421/forel&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=lab421/forel&type=Date" />
-  </picture>
-</a>
-
----
-
-<div align="center">
-
-Made with ☕ · SwiftUI + SQLite · Inspired by file automation workflows popularized by tools like Hazel.
-
-</div>
+Based on Forel by Lab421. Original copyright and GPL terms are retained in [LICENSE](LICENSE), source headers and project history. This modified edition uses a distinct name, application identity and system-symbol artwork. See the upstream [TRADEMARKS.md](TRADEMARKS.md). GPL-covered source remains available in this repository. The separate Lab421Licensing package is not included in this edition.

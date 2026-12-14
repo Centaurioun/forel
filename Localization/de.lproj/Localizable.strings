@@ -1,5 +1,5 @@
 // Common
-"forel" = "Forel";
+"forel" = "Centaurioun Automation";
 "github_repository" = "GitHub-Repository";
 "watching" = "Überwachung";
 "watched_folders" = "Überwachte Ordner";
@@ -44,14 +44,12 @@
 "paused_new_files_ignored" = "Pausiert – neue Dateien werden ignoriert";
 "watching_folders_rules_run" = "Ordner werden überwacht – Regeln werden automatisch ausgeführt";
 "quit" = "Beenden";
-"forel_pro" = "Forel Pro";
-"forel_free" = "Forel Free";
 "permissions" = "Berechtigungen";
 "and_more_one" = "%2$@ und %1$@ weitere";
 "and_more_other" = "%2$@ und %1$@ weitere";
 
 // Menus and windows
-"menu_about_forel" = "Über Forel";
+"menu_about_forel" = "Über Centaurioun Automation";
 "menu_build" = "Build %@";
 
 // About
@@ -91,7 +89,7 @@
 "rule_list_disable_rules" = "Deaktivieren";
 "rule_list_delete_rules_menu" = "Löschen …";
 "rule_list_kept_pro_running" = "Für Pro reserviert – wird nicht ausgeführt";
-"rule_list_created_newer_version_forel" = "Mit einer neueren Version von Forel erstellt – wird nicht ausgeführt. Aktualisiere Forel, um sie auszuführen oder zu bearbeiten.";
+"rule_list_created_newer_version_forel" = "Mit einer neueren Version von Centaurioun Automation erstellt – wird nicht ausgeführt. Aktualisiere Centaurioun Automation, um sie auszuführen oder zu bearbeiten.";
 "rule_list_show_in_activity" = "In Aktivität anzeigen";
 "rule_list_dismiss" = "Ausblenden";
 "rule_list_select_folder_manage_rules" = "Wähle einen Ordner aus, um seine Regeln zu verwalten";
@@ -114,7 +112,7 @@
 "rule_list_last_30_days_successful" = "Letzte 30 Tage: %@ erfolgreich, %@ fehlgeschlagen";
 "rule_list_delete_rule_menu" = "Diese Regel löschen …";
 "rule_list_delete_rule_help" = "Regel löschen";
-"rule_list_version_forel_cant_show" = "Diese Version von Forel kann die Details dieser Regel nicht anzeigen.";
+"rule_list_version_forel_cant_show" = "Diese Version von Centaurioun Automation kann die Details dieser Regel nicht anzeigen.";
 "rule_list_delete_rule" = "Regel löschen";
 "rule_list_delete_confirm_title" = "Diese Regel löschen?";
 "rule_list_delete_confirm_title_named" = "Regel „%@“ löschen?";
@@ -191,7 +189,7 @@
 "rule_editor_show_files_rule_matches" = "Die Dateien anzeigen, auf die diese Regel gerade passt";
 "rule_editor_expanded" = "Ausgeklappt";
 "rule_editor_collapsed" = "Eingeklappt";
-"rule_editor_rule_uses_forel_pro" = "Diese Regel verwendet eine Forel Pro-Funktion und kann daher in Free nicht in der Vorschau angezeigt werden.";
+"rule_editor_rule_uses_forel_pro" = "Diese Regel verwendet eine Centaurioun Automation Pro-Funktion und kann daher in Free nicht in der Vorschau angezeigt werden.";
 "rule_editor_nothing_folder_matches_right" = "In diesem Ordner passt gerade nichts. Passende Dateien werden verarbeitet, sobald sie eintreffen.";
 "rule_editor_nothing_matches_first_items_one" = "Im ersten Objekt dieses Ordners passt nichts.";
 "rule_editor_nothing_matches_first_items_other" = "In den ersten %@ Objekten dieses Ordners passt nichts.";
@@ -299,7 +297,7 @@
 "rule_editor_pattern_resolves_which_valid" = "⚠️ Das Muster ergibt „%@“, was kein gültiger Dateiname ist";
 "rule_editor_pattern_resolves_filename_longer" = "⚠️ Das Muster ergibt einen Dateinamen mit mehr als 255 Zeichen";
 "rule_editor_pattern_resolves_trailing_space" = "⚠️ Das Muster ergibt „%@“ – ein abschließender „.“ oder ein Leerzeichen wird nicht unterstützt";
-"rule_editor_rule_created_newer_version" = "Diese Regel wurde mit einer neueren Version von Forel erstellt. Aktualisiere Forel, um sie zu bearbeiten, zu kopieren oder auszuführen.";
+"rule_editor_rule_created_newer_version" = "Diese Regel wurde mit einer neueren Version von Centaurioun Automation erstellt. Aktualisiere Centaurioun Automation, um sie zu bearbeiten, zu kopieren oder auszuführen.";
 
 // Script editor
 "script_bash_script_matched_files" = "Bash-Skript – der Pfad der passenden Datei steht in $FOREL_FILE";
@@ -407,8 +405,8 @@
 "import_access_denied_grant_access" = "Zugriff verweigert. Erlaube den Zugriff unter „Systemeinstellungen“ > „Datenschutz & Sicherheit“ > „Fotos“.";
 "import_access_restricted_parental_controls" = "Zugriff durch die Kindersicherung eingeschränkt.";
 "import_cannot_determine_access_status" = "Zugriffsstatus kann nicht ermittelt werden.";
-"import_automation_access_granted_allow" = "Automationszugriff nicht erteilt. Erlaube Forel unter „Systemeinstellungen“ > „Datenschutz & Sicherheit“ > „Automation“, Musik zu steuern.";
-"import_automation_access_granted_allow_forel" = "Automationszugriff nicht erteilt. Erlaube Forel unter „Systemeinstellungen“ > „Datenschutz & Sicherheit“ > „Automation“, TV zu steuern.";
+"import_automation_access_granted_allow" = "Automationszugriff nicht erteilt. Erlaube Centaurioun Automation unter „Systemeinstellungen“ > „Datenschutz & Sicherheit“ > „Automation“, Musik zu steuern.";
+"import_automation_access_granted_allow_forel" = "Automationszugriff nicht erteilt. Erlaube Centaurioun Automation unter „Systemeinstellungen“ > „Datenschutz & Sicherheit“ > „Automation“, TV zu steuern.";
 "import_to_replacing" = "In %@ importieren (ersetzt die vorhandene Datei)";
 "import_to" = "In %@ importieren";
 
@@ -461,7 +459,7 @@
 "action_plan_copy_renamed_avoid_existing" = "Kopieren nach %@ (umbenannt, um eine vorhandene Datei zu vermeiden)";
 "action_plan_copy_replacing_existing_file" = "Kopieren nach %@ (ersetzt die vorhandene Datei)";
 "action_plan_copy_to" = "Kopieren nach %@";
-"action_plan_destination_folder_cant_reached" = "Auf den Zielordner kann gerade nicht zugegriffen oder geschrieben werden. Prüfe, ob das Laufwerk oder die Netzwerkfreigabe verbunden ist und Forel darauf zugreifen darf.";
+"action_plan_destination_folder_cant_reached" = "Auf den Zielordner kann gerade nicht zugegriffen oder geschrieben werden. Prüfe, ob das Laufwerk oder die Netzwerkfreigabe verbunden ist und Centaurioun Automation darauf zugreifen darf.";
 
 // Action errors
 "action_error_cannot_read_locked_state" = "Der Schutzstatus dieses Objekts kann nicht gelesen werden.";
@@ -498,7 +496,7 @@
 "action_error_app_already_installed" = "%1$@ ist bereits in %2$@, daher wurde nichts installiert. Aktiviere „Vorhandenes Programm ersetzen“, um es zu aktualisieren, oder entferne es zuerst.";
 "action_error_could_not_copy_app" = "%1$@ konnte nicht nach %2$@ kopiert werden, daher wurde nichts installiert. %3$@";
 "action_error_could_not_install_app" = "%1$@ konnte nicht in %2$@ installiert werden. Es wurde nichts geändert und die bereits vorhandenen Programme wurden wiederhergestellt. %3$@";
-"action_error_could_not_open_disk_image" = "Das Image konnte nicht geöffnet werden, daher wurde nichts installiert. Es ist möglicherweise beschädigt, mit einem Passwort geschützt oder verlangt die Zustimmung zu einer Lizenzvereinbarung, was Forel nicht für dich übernehmen kann. Öffne es im Finder, um es manuell zu installieren. %@";
+"action_error_could_not_open_disk_image" = "Das Image konnte nicht geöffnet werden, daher wurde nichts installiert. Es ist möglicherweise beschädigt, mit einem Passwort geschützt oder verlangt die Zustimmung zu einer Lizenzvereinbarung, was Centaurioun Automation nicht für dich übernehmen kann. Öffne es im Finder, um es manuell zu installieren. %@";
 "action_error_disk_image_did_not_mount" = "Das Image wurde nicht aktiviert, daher wurde nichts installiert.";
 "action_error_rename_pattern_produced_empty" = "Das Umbenennungsmuster ergab einen leeren Dateinamen";
 "action_error_home_not_set" = "HOME ist nicht gesetzt";
@@ -524,14 +522,14 @@
 "content_read_no_readable_content" = "Kein lesbarer Inhalt";
 
 // Errors reading file contents
-"content_error_text_recognition_images_requires" = "Die Texterkennung in Bildern erfordert Forel Pro.";
+"content_error_text_recognition_images_requires" = "Die Texterkennung in Bildern erfordert Centaurioun Automation Pro.";
 "content_error_only_spotlight_contains_matching" = "Für dieses Format ist nur der Spotlight-Abgleich „enthält“ verfügbar.";
 "content_error_file_exceeds_100_mb" = "Die Datei überschreitet die Textgrenze von 100 MB.";
 "content_error_unsupported_file_type" = "Nicht unterstützter Dateityp.";
 "content_error_could_not_decode_text" = "Der Text konnte nicht dekodiert werden.";
 "content_error_pdf_exceeds_100_mb" = "Das PDF überschreitet die Grenze von 100 MB.";
 "content_error_could_not_open_pdf" = "Das PDF konnte nicht geöffnet werden.";
-"content_error_text_recognition_scanned_pdfs" = "Die Texterkennung in gescannten PDFs erfordert Forel Pro.";
+"content_error_text_recognition_scanned_pdfs" = "Die Texterkennung in gescannten PDFs erfordert Centaurioun Automation Pro.";
 "content_error_pdf_readable_text" = "Das PDF enthält keinen lesbaren Text.";
 "content_error_document_exceeds_100_mb" = "Das Dokument überschreitet die Grenze von 100 MB.";
 "content_error_could_not_read_document" = "Das Dokument konnte nicht gelesen werden.";
@@ -635,22 +633,19 @@
 // Undo
 "undo_action_cannot_undone" = "Diese Aktion kann nicht widerrufen werden.";
 "undo_action_currently_applied" = "Diese Aktion ist derzeit nicht angewendet.";
-"undo_file_forel_moved_longer" = "Die von Forel bewegte Datei existiert nicht mehr unter %@.";
+"undo_file_forel_moved_longer" = "Die von Centaurioun Automation bewegte Datei existiert nicht mehr unter %@.";
 "undo_file_already_exists_original" = "Am ursprünglichen Ort ist bereits eine Datei vorhanden.";
-"undo_copy_forel_created_longer" = "Die von Forel erstellte Kopie existiert nicht mehr.";
+"undo_copy_forel_created_longer" = "Die von Centaurioun Automation erstellte Kopie existiert nicht mehr.";
 "undo_file_longer_exists_expected" = "Die Datei existiert nicht mehr am erwarteten Ort.";
 "undo_rule_immediately_reprocess_file" = "Die Regel „%@“ würde diese Datei sofort nach dem Wiederherstellen erneut verarbeiten.";
-"undo_file_location_longer_same" = "Die Datei an diesem Ort ist nicht mehr die, die Forel bewegt hat.";
+"undo_file_location_longer_same" = "Die Datei an diesem Ort ist nicht mehr die, die Centaurioun Automation bewegt hat.";
 
 // Quick panel
 "quick_panel_overview" = "Übersicht";
 "quick_panel_folders" = "Ordner";
 "quick_panel_history" = "Verlauf";
 "quick_panel_recent_activity" = "Letzte Aktivität";
-"quick_panel_open_forel" = "Forel öffnen";
-"quick_panel_free" = "Free";
-"quick_panel_manage_your_pro_license" = "Deine Pro-Lizenz verwalten";
-"quick_panel_discover_forel_pro" = "Forel Pro entdecken";
+"quick_panel_open_forel" = "Centaurioun Automation öffnen";
 
 // Settings
 "settings_appearance" = "Erscheinungsbild";
@@ -658,33 +653,26 @@
 "settings_general" = "Allgemein";
 "settings_automatic_watching" = "Automatische Überwachung";
 "settings_start_at_login" = "Bei der Anmeldung starten";
-"settings_open_forel_automatically_when" = "Forel bei der Anmeldung automatisch öffnen";
+"settings_open_forel_automatically_when" = "Centaurioun Automation bei der Anmeldung automatisch öffnen";
 "settings_show_dock_icon" = "Symbol im Dock anzeigen";
-"settings_keep_forel_visible_dock" = "Forel im Dock anzeigen, solange es läuft";
+"settings_keep_forel_visible_dock" = "Centaurioun Automation im Dock anzeigen, solange es läuft";
 "settings_watcher_notifications" = "Überwachungsmitteilungen";
 "settings_notify_when_automatic_rules" = "Benachrichtigen, wenn automatische Regeln Dateien verarbeiten";
 "settings_keep_history_for" = "Verlauf behalten für";
 "settings_days_one" = "%@ Tag";
 "settings_days_other" = "%@ Tage";
-"settings_updates" = "Updates";
-"settings_automatic_updates" = "Automatische Updates";
-"settings_check_new_versions_background" = "Im Hintergrund nach neuen Versionen suchen";
-"settings_current_version" = "Aktuelle Version";
-"settings_check_now" = "Jetzt prüfen";
 "settings_about" = "Über";
 "settings_version" = "Version";
 "settings_build" = "Build";
 "settings_copyright" = "Copyright";
-"settings_lab421_forel" = "lab421/forel";
+"settings_lab421_forel" = "Centaurioun/forel";
 "settings_language" = "Sprache";
-"settings_applies_forel_only_like" = "Gilt nur für Forel, wie „Systemeinstellungen“ > „Allgemein“ > „Sprache & Region“ > „Apps“.";
+"settings_applies_forel_only_like" = "Gilt nur für Centaurioun Automation, wie „Systemeinstellungen“ > „Allgemein“ > „Sprache & Region“ > „Apps“.";
 "settings_same_as_macos" = "Wie macOS";
-"settings_forel_switches_when_relaunches" = "Forel wechselt beim nächsten Start zu %@.";
+"settings_forel_switches_when_relaunches" = "Centaurioun Automation wechselt beim nächsten Start zu %@.";
 "settings_relaunch_now" = "Jetzt neu starten";
 "settings_save_discard_changes_rule" = "Sichere oder verwirf zuerst die Änderungen an der Regel, die du bearbeitest.";
 "settings_wait_run_now_dry" = "Warte zuerst, bis die Ausführung oder der Testlauf beendet ist.";
-"settings_checking" = "%@ – Wird geprüft …";
-"settings_license" = "Lizenz";
 
 // Permissions
 "permissions_needed_import_library_action" = "Wird von der Aktion „In Mediathek importieren“ für Importe von Fotos oder Videos benötigt.";
@@ -706,21 +694,21 @@
 "volume_disks_shares_arent_connected_other" = "%@ Laufwerke oder Netzwerkfreigaben sind nicht verbunden";
 "volume_files_couldnt_moved_copied_one" = "%@ Datei konnte nicht bewegt oder kopiert werden. Regeln: %@.";
 "volume_files_couldnt_moved_copied_other" = "%@ Dateien konnten nicht bewegt oder kopiert werden. Regeln: %@.";
-"volume_forel_try_again_when" = "Forel versucht es erneut, sobald es verbunden ist, wenn die Überwachung noch aktiv ist.";
-"volume_forel_try_again_when_theyre" = "Forel versucht es erneut, sobald sie verbunden sind, wenn die Überwachung noch aktiv ist.";
+"volume_forel_try_again_when" = "Centaurioun Automation versucht es erneut, sobald es verbunden ist, wenn die Überwachung noch aktiv ist.";
+"volume_forel_try_again_when_theyre" = "Centaurioun Automation versucht es erneut, sobald sie verbunden sind, wenn die Überwachung noch aktiv ist.";
 "volume_connect_then_use_run" = "Verbinde es und verwende dann „Jetzt ausführen“.";
 "volume_connect_them_then_use" = "Verbinde sie und verwende dann „Jetzt ausführen“.";
 
 // Notifications and alerts
-"app_move_forel_applications_first" = "Bewege Forel zuerst in den Programme-Ordner";
-"app_forel_running_installer_disk" = "Forel wird vom Installations-Image ausgeführt. Ziehe Forel in deinen Programme-Ordner und öffne es von dort.";
+"app_move_forel_applications_first" = "Bewege Centaurioun Automation zuerst in den Programme-Ordner";
+"app_forel_running_installer_disk" = "Centaurioun Automation wird vom Installations-Image ausgeführt. Ziehe Centaurioun Automation in deinen Programme-Ordner und öffne es von dort.";
 "app_folder_kept_pro_free" = "Dieser Ordner ist für Pro reserviert. Free unterstützt die ersten 2 überwachten Ordner; sortiere die Ordner um oder aktiviere Pro, um ihn zu verwenden.";
 "app_could_process_file" = "Diese Datei konnte nicht verarbeitet werden";
 "app_folder_already_watched" = "Ordner wird bereits überwacht";
 "app_already_watched_folders" = "„%@“ ist bereits einer deiner überwachten Ordner.";
 "app_folder_is_busy" = "Ordner ist beschäftigt";
 "app_wait_current_run_now" = "Warte, bis die laufende Ausführung oder der Testlauf beendet ist, bevor du diesen überwachten Ordner änderst.";
-"app_forel_still_processing_file" = "Forel verarbeitet noch ein Dateiereignis in diesem überwachten Ordner. Versuche es erneut, sobald es fertig ist.";
+"app_forel_still_processing_file" = "Centaurioun Automation verarbeitet noch ein Dateiereignis in diesem überwachten Ordner. Versuche es erneut, sobald es fertig ist.";
 "app_run_complete_enabled_rules" = "Ausführung abgeschlossen – keine aktivierten Regeln";
 "app_run_paused_monthly_free" = "Ausführung pausiert – monatliches Free-Limit erreicht. Die übrigen Dateien bleiben, wo sie sind.";
 "app_could_complete_run_now" = "„Jetzt ausführen“ konnte nicht abgeschlossen werden";
@@ -728,8 +716,8 @@
 "app_collide_another_file_being" = "%@: würde mit einer anderen Datei kollidieren, die in diesem Stapel wiederhergestellt wird.";
 "app_label_value" = "%@: %@";
 "app_some_actions_could_undone" = "Einige Aktionen konnten nicht widerrufen werden:\n%@";
-"app_forel_applied_actions_one" = "Forel hat %@ Aktion angewendet";
-"app_forel_applied_actions_other" = "Forel hat %@ Aktionen angewendet";
+"app_forel_applied_actions_one" = "Centaurioun Automation hat %@ Aktion angewendet";
+"app_forel_applied_actions_other" = "Centaurioun Automation hat %@ Aktionen angewendet";
 "app_no_rules" = "Keine Regeln";
 "app_files_processed_rules_one" = "%@ Datei verarbeitet. Regeln: %@.";
 "app_files_processed_rules_other" = "%@ Dateien verarbeitet. Regeln: %@.";
@@ -746,71 +734,35 @@
 "component_off" = "Aus";
 "component_choose" = "Auswählen";
 
-// Forel Free
+// Centaurioun Automation Free
 "free_plan_text_recognition_ocr" = "Texterkennung (OCR)";
 "free_plan_media_library_imports" = "Importe in Mediatheken";
 "free_plan_organize_scanned_pdfs_images" = "Ordne gescannte PDFs und Bilder nach dem Text, den sie enthalten. Die Erkennung läuft lokal auf deinem Mac.";
 "free_plan_import_matching_files_directly" = "Importiere passende Dateien direkt in Fotos, Musik und TV.";
-"free_plan_two_folders_limit" = "Forel Free unterstützt 2 überwachte Ordner. Entferne einen Ordner oder aktiviere Pro, um einen weiteren hinzuzufügen.";
+"free_plan_two_folders_limit" = "Centaurioun Automation Free unterstützt 2 überwachte Ordner. Entferne einen Ordner oder aktiviere Pro, um einen weiteren hinzuzufügen.";
 "free_plan_folder_outside_free_allowance" = "Dieser Ordner liegt außerhalb des Free-Kontingents. Sortiere die Ordner um oder aktiviere Pro, um Regeln hinzuzufügen.";
-"free_plan_forel_free_reached_limit" = "Forel Free hat das Limit von 300 verarbeiteten Dateien in diesem Monat erreicht. Die Verarbeitung wird nächsten Monat fortgesetzt, oder aktiviere Pro für unbegrenzt viele Dateien. Deine übrigen Dateien bleiben, wo sie sind.";
-"free_plan_requires_forel_pro_rule" = "%@ erfordert Forel Pro. Diese Regel bleibt erhalten, kann aber in Free nicht ausgeführt werden.";
+"free_plan_forel_free_reached_limit" = "Centaurioun Automation Free hat das Limit von 300 verarbeiteten Dateien in diesem Monat erreicht. Die Verarbeitung wird nächsten Monat fortgesetzt, oder aktiviere Pro für unbegrenzt viele Dateien. Deine übrigen Dateien bleiben, wo sie sind.";
+"free_plan_requires_forel_pro_rule" = "%@ erfordert Centaurioun Automation Pro. Diese Regel bleibt erhalten, kann aber in Free nicht ausgeführt werden.";
 
 // Monthly usage
-"usage_files_this_month" = "%@/%@ Dateien diesen Monat";
-"usage_renews_dry_run_count" = "Erneuert sich am %@. Testläufe zählen nicht. Entdecke Pro für unbegrenzte Verarbeitung.";
 
-// Forel Pro
-"pro_automate_more_folders" = "Mehr Ordner automatisieren";
-"pro_keep_processing_with_pro" = "Mit Pro weiter verarbeiten";
-"pro_free_includes_2_watched" = "Free umfasst 2 überwachte Ordner. Mit Pro organisierst du Projekte, Rechnungen und Downloads mit unbegrenzt vielen Ordnern.";
-"pro_free_includes_300_processed" = "Free umfasst 300 verarbeitete Dateien pro Kalendermonat, geteilt über alle Ordner. Aktiviere Pro für unbegrenzte Verarbeitung oder mach nächsten Monat weiter. Der Testlauf bleibt verfügbar und deine übrigen Dateien bleiben, wo sie sind.";
-"pro_free_stays_free_pro" = "Free bleibt kostenlos. Pro ist eine kostenpflichtige Lizenz ohne Testphase.";
-"pro_continue_in_free" = "Mit Free fortfahren";
-"pro_activate_a_license" = "Eine Lizenz aktivieren";
-"pro_view_pricing_buy_pro" = "Preise ansehen und Pro kaufen";
-"pro_unlimited_watched_folders" = "Unbegrenzt viele überwachte Ordner";
-"pro_unlimited_files_processed" = "Unbegrenzt viele verarbeitete Dateien";
-"pro_ocr_images_scanned_pdfs" = "OCR für Bilder und gescannte PDFs";
-"pro_photos_music_tv_imports" = "Importe in Fotos, Musik und TV";
+// Centaurioun Automation Pro
 
 // License
-"license_status" = "Lizenzstatus";
-"license_licensed_device" = "Lizenziertes Gerät";
-"license_deactivate" = "Deaktivieren";
-"license_monthly_usage" = "Monatliche Nutzung";
-"license_automate_more_with_pro" = "Mehr automatisieren mit Pro";
-"license_activate_license" = "Lizenz aktivieren";
-"license_key" = "Lizenzschlüssel";
-"license_buy_forel_pro" = "Forel Pro kaufen";
-"license_activate" = "Aktivieren";
-"license_are_you_sure" = "Bist du sicher?";
-"license_unlimited_folders_files_ocr" = "Unbegrenzt viele Ordner und Dateien, mit OCR und Medienimporten.";
-"license_free_forever_2_watched" = "Für immer kostenlos: 2 überwachte Ordner und 300 verarbeitete Dateien pro Monat, mit unbegrenzten Regeln und Aktionen. Keine Testphase.";
 
 // License errors
-"license_error_activate_pro_license_again" = "Aktiviere deine Pro-Lizenz erneut in den Lizenzeinstellungen, um den Zugriff auf ihren gespeicherten Schlüsselbundeintrag zu erlauben.";
-"license_error_keychain_error" = "Schlüsselbundfehler %@.";
-"license_error_could_read_saved_license" = "Deine gespeicherte Lizenz konnte nicht gelesen werden: %@";
-"license_error_enter_license_key_activate" = "Gib einen Lizenzschlüssel ein, um Forel Pro zu aktivieren.";
-"license_error_server_did_return_valid" = "Der Server hat keine gültige Forel Pro-Lizenz zurückgegeben.";
-"license_error_key_for_another_app" = "Dieser Lizenzschlüssel gehört zu einer anderen App, nicht zu Forel. Gib den Schlüssel aus der Kaufbestätigung von Forel Pro ein.";
-"license_error_could_activate_forel_pro" = "Forel Pro konnte nicht aktiviert werden: %@";
-"license_error_license_longer_valid_forel" = "Deine Lizenz ist nicht mehr gültig. Forel bleibt im Free-Modus verfügbar.";
-"license_error_could_verify_license_valid" = "Deine Lizenz konnte nicht überprüft werden. Eine gültige gespeicherte Lizenz funktioniert weiterhin offline.";
-"license_error_could_finish_deactivating_license" = "Die Deaktivierung deiner Lizenz konnte nicht abgeschlossen werden: %@";
 
 // Onboarding
-"onboarding_menu_welcome" = "Willkommen bei Forel …";
+"onboarding_menu_welcome" = "Willkommen bei Centaurioun Automation …";
 "onboarding_start_from_recipe" = "Mit einem Rezept beginnen";
 "onboarding_step" = "Schritt %1$@ von %2$@";
 "onboarding_skip" = "Überspringen";
 "onboarding_back" = "Zurück";
 "onboarding_get_started" = "Los geht’s";
 "onboarding_continue" = "Fortfahren";
-"onboarding_welcome_title" = "Forel räumt deinen Mac auf, während du arbeitest";
-"onboarding_welcome_message" = "Wähle ein paar alltägliche Aufgaben aus, und Forel erledigt sie selbstständig, direkt auf deinem Mac. Nichts verlässt deinen Computer.";
-"onboarding_recipes_title" = "Worum soll sich Forel kümmern?";
+"onboarding_welcome_title" = "Centaurioun Automation räumt deinen Mac auf, während du arbeitest";
+"onboarding_welcome_message" = "Wähle ein paar alltägliche Aufgaben aus, und Centaurioun Automation erledigt sie selbstständig, direkt auf deinem Mac. Nichts verlässt deinen Computer.";
+"onboarding_recipes_title" = "Worum soll sich Centaurioun Automation kümmern?";
 "onboarding_recipes_message" = "Beginne mit diesen. Du kannst sie jederzeit ändern oder eigene Regeln hinzufügen.";
 "onboarding_recipe_invoices_title" = "Rechnungen und Quittungen";
 "onboarding_recipe_invoices_message" = "Geladene PDFs, die eine Rechnung oder Quittung erwähnen, werden mit ihrem Datum umbenannt und nach Jahr abgelegt.";
@@ -820,7 +772,7 @@
 "onboarding_recipe_downloads_message" = "Dateien in Downloads werden nach Art in Ordner sortiert: Bilder, PDFs, Dokumente, Archive …";
 "onboarding_recipe_installers_title" = "Archive und Installationsprogramme";
 "onboarding_recipe_installers_message" = "ZIP-Archive werden geöffnet, und Apps aus Disk-Images werden in „Programme“ installiert. Das Archiv oder Disk-Image kommt danach in den Papierkorb.";
-"onboarding_invoices_ocr_pro" = "Auch gescannte Rechnungen, mit der Texterkennung von Forel Pro";
+"onboarding_invoices_ocr_pro" = "Auch gescannte Rechnungen, mit der Texterkennung von Centaurioun Automation Pro";
 "onboarding_from_to" = "%1$@ → %2$@";
 "onboarding_destination_by_year" = "%@, nach Jahr";
 "onboarding_destination_by_month" = "%@, nach Monat";
@@ -834,10 +786,10 @@
 "onboarding_rule_unzip_archives" = "Archive entpacken";
 "onboarding_rule_install_disk_images" = "Apps aus Disk-Images installieren";
 "onboarding_scanning" = "Deine Ordner werden durchgesehen …";
-"onboarding_preview_access" = "macOS fragt dich eventuell, ob Forel auf diese Ordner zugreifen darf. Forel liest sie nur auf deinem Mac.";
-"onboarding_files_ready_one" = "Forel hätte %@ Datei für dich aufgeräumt";
-"onboarding_files_ready_other" = "Forel hätte %@ Dateien für dich aufgeräumt";
-"onboarding_files_ready_message" = "Hier ist eine Vorschau dessen, was heute in deinen Ordnern liegt. Aktiviere die Rezepte, und Forel kümmert sich ab jetzt um jede neue Datei.";
+"onboarding_preview_access" = "macOS fragt dich eventuell, ob Centaurioun Automation auf diese Ordner zugreifen darf. Centaurioun Automation liest sie nur auf deinem Mac.";
+"onboarding_files_ready_one" = "Centaurioun Automation hätte %@ Datei für dich aufgeräumt";
+"onboarding_files_ready_other" = "Centaurioun Automation hätte %@ Dateien für dich aufgeräumt";
+"onboarding_files_ready_message" = "Hier ist eine Vorschau dessen, was heute in deinen Ordnern liegt. Aktiviere die Rezepte, und Centaurioun Automation kümmert sich ab jetzt um jede neue Datei.";
 "onboarding_count_invoices_one" = "%@ Rechnung oder Quittung";
 "onboarding_count_invoices_other" = "%@ Rechnungen und Quittungen";
 "onboarding_count_screenshots_one" = "%@ Bildschirmfoto";
@@ -848,14 +800,14 @@
 "onboarding_count_installers_other" = "%@ Archive und Installer";
 "onboarding_more_files_one" = "Und %@ weitere Datei";
 "onboarding_more_files_other" = "Und %@ weitere Dateien";
-"onboarding_nothing_to_tidy" = "Gerade gibt es nichts aufzuräumen. Forel kümmert sich um neue Dateien, sobald sie ankommen.";
+"onboarding_nothing_to_tidy" = "Gerade gibt es nichts aufzuräumen. Centaurioun Automation kümmert sich um neue Dateien, sobald sie ankommen.";
 "onboarding_scan_incomplete" = "Nur die ersten %@ Objekte wurden geprüft: Es könnten mehr sein.";
-"onboarding_folder_unreadable" = "Forel kann den Ordner %@ nicht lesen. Erlaube den Zugriff in Systemeinstellungen > Datenschutz & Sicherheit > Dateien und Ordner und versuche es erneut.";
+"onboarding_folder_unreadable" = "Centaurioun Automation kann den Ordner %@ nicht lesen. Erlaube den Zugriff in Systemeinstellungen > Datenschutz & Sicherheit > Dateien und Ordner und versuche es erneut.";
 "onboarding_open_privacy_settings" = "Datenschutzeinstellungen öffnen";
 "onboarding_try_again" = "Erneut versuchen";
-"onboarding_free_folder_limit" = "Diese Rezepte brauchen mehr Ordner, als Forel Free überwacht: Es überwacht 2. Entferne einen Ordner aus der Seitenleiste oder entdecke Pro, um beliebig viele zu überwachen.";
+"onboarding_free_folder_limit" = "Diese Rezepte brauchen mehr Ordner, als Centaurioun Automation Free überwacht: Es überwacht 2. Entferne einen Ordner aus der Seitenleiste oder entdecke Pro, um beliebig viele zu überwachen.";
 "onboarding_turn_on" = "Rezepte aktivieren";
-"onboarding_could_not_turn_on" = "Forel konnte die Rezepte nicht aktivieren: %@";
-"onboarding_done_watching" = "Forel kümmert sich darum";
+"onboarding_could_not_turn_on" = "Centaurioun Automation konnte die Rezepte nicht aktivieren: %@";
+"onboarding_done_watching" = "Centaurioun Automation kümmert sich darum";
 "onboarding_done_message" = "Neue Dateien werden aufgeräumt, sobald sie ankommen. Vorhandene Dateien bleiben, wo sie sind: Räume sie jederzeit mit „Jetzt ausführen“ auf. Deine Regeln sind in der Seitenleiste.";
 "onboarding_done" = "Fertig";
