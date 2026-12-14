@@ -3,6 +3,18 @@ import Testing
 @testable import ForelCore
 
 @Suite struct FreePlanTests {
+    @Test func standaloneEditionAllowsMoreThanTwoFoldersAndLocalFeatures() throws {
+        let db = try Database(path: ":memory:")
+        let localAccess = LocalEdition.allLocalFeaturesAvailable
+        #expect(localAccess)
+        for index in 0..<12 {
+            let folder = WatchedFolder(path: "/tmp/standalone-\(index)")
+            try db.insertFolder(folder, isPro: localAccess)
+            #expect(FreePlan.allows(folderID: folder.id, folders: try db.listFolders(), isPro: localAccess))
+        }
+        #expect(try db.listFolders().count == 12)
+    }
+
     @Test func persistenceLimitsFoldersButAllowsUnlimitedRulesInFree() throws {
         let db = try Database(path: ":memory:")
         let first = WatchedFolder(path: "/tmp/first")

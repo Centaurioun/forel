@@ -104,7 +104,6 @@ struct RuleEditorView: View {
         .padding(22)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .onGeometryChange(for: Bool.self) { $0.size.width >= Self.wideLayoutWidth } action: { isWide = $0 }
-        .sheet(item: $upgradeContext) { context in ProUpgradeView(context: context) }
         // Lets the main window tell whether leaving would lose changes.
         .onAppear { model.editingDraft = rule }
         .onChange(of: rule) { _, draft in model.editingDraft = draft }

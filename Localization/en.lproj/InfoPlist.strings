@@ -1,4 +1,4 @@
-/* The privacy texts macOS shows when Forel asks for access. Keep the English in sync with write_info_plist in build.sh. */
+/* The privacy texts macOS shows when Centaurioun Automation asks for access. Keep the English in sync with write_info_plist in build.sh. */
 
-"NSAppleEventsUsageDescription" = "Forel uses automation to add files to the Music and TV libraries as part of automated rules.";
-"NSPhotoLibraryUsageDescription" = "Forel can import images and videos into your Photos library as part of automated rules.";
+"NSAppleEventsUsageDescription" = "Centaurioun Automation uses automation to add files to the Music and TV libraries as part of automated rules.";
+"NSPhotoLibraryUsageDescription" = "Centaurioun Automation can import images and videos into your Photos library as part of automated rules.";

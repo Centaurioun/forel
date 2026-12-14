@@ -249,7 +249,7 @@ import Testing
         let fixture = try Fixture()
         try fixture.seed(300)
         let result = try fixture.usageStore.runWithFreePlan(path: fixture.dir.file("input-pro.txt"), depth: 0,
-                                                   rules: [fixture.rule], batchId: "pro", isPro: true, at: fixture.date)
+                                                   rules: [fixture.rule], batchId: "pro", isPro: LocalEdition.allLocalFeaturesAvailable, at: fixture.date)
         #expect(result.history.first?.status == .applied)
         #expect(try fixture.usage().processed == 300)
     }

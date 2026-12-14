@@ -10,7 +10,7 @@ Commands:
   dev       Build in debug mode and run ForelApp locally
   build     Build the Swift package in release mode
   test      Run the Swift test suite
-  package   Build and package a Forel.app + DMG
+  package   Build and package a CentauriounAutomation.app + DMG
   release   Alias for: build + package
 
 Arguments:
@@ -40,12 +40,9 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$script_dir"
 dist_dir="$repo_root/dist/release"
 temp_root="$(cd "${TMPDIR:-/tmp}" && pwd -P)"
-bundle_root="$temp_root/Forel.app"
-dev_bundle="$temp_root/Forel-dev.app"
-staging_root="$temp_root/Forel-dmg"
-icon_source="$repo_root/Sources/ForelApp/Resources/AppIcon.png"
-iconset_dir="$temp_root/Forel.iconset"
-icns_path="$repo_root/dist/Forel.icns"
+bundle_root="$temp_root/CentauriounAutomation.app"
+dev_bundle="$temp_root/CentauriounAutomation-dev.app"
+staging_root="$temp_root/CentauriounAutomation-dmg"
 entitlements_path="$repo_root/Forel.entitlements"
 localization_dir="$repo_root/Localization"
 code_sign_identity="${CODE_SIGN_IDENTITY:--}"
@@ -57,20 +54,6 @@ cleanup() {
   fi
 }
 trap cleanup EXIT
-
-generate_icns() {
-  rm -rf "$iconset_dir"
-  mkdir -p "$iconset_dir"
-
-  local size src
-  src="$icon_source"
-  for size in 16 32 64 128 256 512; do
-    sips -z "$size" "$size" "$src" --out "$iconset_dir/icon_${size}x${size}.png" >/dev/null
-    sips -z $((size * 2)) $((size * 2)) "$src" --out "$iconset_dir/icon_${size}x${size}@2x.png" >/dev/null
-  done
-
-  iconutil -c icns "$iconset_dir" -o "$icns_path" >/dev/null
-}
 
 # Copies the binary and resources from SwiftPM's exact product directory
 # into a fresh "$dest_app/Contents/{MacOS,Resources}". Shared by
@@ -93,17 +76,12 @@ assemble_app_bundle() {
 
   cp "$binary_path" "$macos_dir/ForelApp"
   chmod +x "$macos_dir/ForelApp"
-  # Forel's own resources and those of its packages: Lab421Licensing reads
-  # its translated license errors from its bundle in Contents/Resources.
+  # Copy resources from dependencies, when present.
   for resource_bundle in "$products_dir"/*.bundle; do
     if [[ -d "$resource_bundle" ]]; then
       cp -R "$resource_bundle" "$resources_dir/"
     fi
   done
-  if [[ ! -d "$resources_dir/Lab421Licensing_Lab421Licensing.bundle" ]]; then
-    echo "Could not find Lab421Licensing_Lab421Licensing.bundle in $products_dir after swift build" >&2
-    exit 1
-  fi
   install_localizations "$resources_dir"
 }
 
@@ -189,15 +167,15 @@ write_info_plist() {
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>Forel</string>
+  <string>Centaurioun Automation</string>
   <key>CFBundleExecutable</key>
   <string>ForelApp</string>
   <key>CFBundleIdentifier</key>
-  <string>com.lab421.forel</string>
+  <string>com.centaurioun.automation</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>Forel</string>
+  <string>Centaurioun Automation</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
@@ -213,9 +191,9 @@ write_info_plist() {
   <key>NSHighResolutionCapable</key>
   <true/>
   <key>NSPhotoLibraryUsageDescription</key>
-  <string>Forel can import images and videos into your Photos library as part of automated rules.</string>
+  <string>Centaurioun Automation can import images and videos into your Photos library as part of automated rules.</string>
   <key>NSAppleEventsUsageDescription</key>
-  <string>Forel uses automation to add files to the Music and TV libraries as part of automated rules.</string>
+  <string>Centaurioun Automation uses automation to add files to the Music and TV libraries as part of automated rules.</string>
 ${extra_keys}
 </dict>
 </plist>
@@ -403,7 +381,7 @@ case "$command" in
   <string>development</string>'
 
     # Ad-hoc sign so TCC has a stable bundle identity to attach grants to.
-    codesign --force --deep --sign - "$dev_bundle" >/dev/null 2>&1
+    codesign --force --deep --sign - --entitlements "$entitlements_path" "$dev_bundle"
     # Exec the binary inside the bundle (not `open`) so stdout/stderr stay
     # attached to this terminal while macOS still reads the adjacent
     # Info.plist for the bundle identity TCC checks need.
@@ -457,11 +435,6 @@ case "$command" in
     cd "$repo_root"
     swift_release_build "$arch"
 
-    if [[ -f "$icon_source" ]]; then
-      mkdir -p "$repo_root/dist"
-      generate_icns
-    fi
-
     assemble_app_bundle "$build_products_dir" "$bundle_root"
     contents_dir="$bundle_root/Contents"
 
@@ -470,16 +443,10 @@ case "$command" in
       lipo "$bundle_root/Contents/MacOS/ForelApp" -verify_arch x86_64
     fi
 
-    write_info_plist "$contents_dir" "$version_number" '  <key>CFBundleIconFile</key>
-  <string>Forel</string>
-  <key>LSApplicationCategoryType</key>
+    write_info_plist "$contents_dir" "$version_number" '  <key>LSApplicationCategoryType</key>
   <string>public.app-category.productivity</string>
   <key>ForelBuildFlavor</key>
   <string>'"$flavor"'</string>'
-
-    if [[ -f "$icns_path" ]]; then
-      cp "$icns_path" "$bundle_root/Contents/Resources/Forel.icns"
-    fi
 
     if [[ "$sign_requested" == true ]]; then
       # Sign outside the repository. Folders under Documents can receive
@@ -498,30 +465,33 @@ case "$command" in
       if [[ "$notarize_requested" == true ]]; then
         notarize_and_staple "$bundle_root"
       fi
+    else
+      codesign --force --deep --sign - --entitlements "$entitlements_path" "$bundle_root"
+      codesign --verify --deep --strict "$bundle_root"
     fi
 
     mkdir -p "$dist_dir"
-    rm -rf "$dist_dir/Forel.app"
-    /usr/bin/ditto --noextattr --noqtn "$bundle_root" "$dist_dir/Forel.app"
+    rm -rf "$dist_dir/CentauriounAutomation.app"
+    /usr/bin/ditto --noextattr --noqtn "$bundle_root" "$dist_dir/CentauriounAutomation.app"
 
     rm -rf "$staging_root"
     mkdir -p "$staging_root"
-    /usr/bin/ditto --noextattr --noqtn "$bundle_root" "$staging_root/Forel.app"
+    /usr/bin/ditto --noextattr --noqtn "$bundle_root" "$staging_root/CentauriounAutomation.app"
     if [[ "$sign_requested" == true ]]; then
-      codesign --verify --deep --strict --verbose=2 "$staging_root/Forel.app"
+      codesign --verify --deep --strict --verbose=2 "$staging_root/CentauriounAutomation.app"
       if [[ "$notarize_requested" == true ]]; then
-        xcrun stapler validate "$staging_root/Forel.app"
+        xcrun stapler validate "$staging_root/CentauriounAutomation.app"
       fi
     fi
     ln -s /Applications "$staging_root/Applications"
 
     if [[ "$arch" == "universal" ]]; then
-      dmg_path="$dist_dir/Forel-${version}.dmg"
+      dmg_path="$dist_dir/CentauriounAutomation-${version}.dmg"
     else
-      dmg_path="$dist_dir/Forel-${version}-${dmg_suffix}.dmg"
+      dmg_path="$dist_dir/CentauriounAutomation-${version}-${dmg_suffix}.dmg"
     fi
     hdiutil create \
-      -volname "Forel" \
+      -volname "Centaurioun Automation" \
       -srcfolder "$staging_root" \
       -ov \
       -format UDZO \
@@ -537,7 +507,7 @@ case "$command" in
     fi
 
     echo "Created $dmg_path"
-    rm -rf "$iconset_dir" "$staging_root" "$icns_path"
+    rm -rf "$staging_root"
     ;;
 
   *)

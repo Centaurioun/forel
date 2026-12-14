@@ -27,13 +27,13 @@ public enum BuildFlavor: String, CaseIterable, Sendable {
         switch self {
         case .development:
             BuildCapabilities(
-                usesDirectLicensing: true,
-                supportsSelfUpdates: true
+                usesDirectLicensing: false,
+                supportsSelfUpdates: false
             )
         case .adHoc:
             BuildCapabilities(
-                usesDirectLicensing: true,
-                supportsSelfUpdates: true
+                usesDirectLicensing: false,
+                supportsSelfUpdates: false
             )
         case .appStore:
             BuildCapabilities(
